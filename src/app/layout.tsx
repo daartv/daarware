@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Rajdhani, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { BottomNav } from "@/components/layout/bottom-nav";
+import { DriveAutoBackup } from "@/components/drive/drive-auto-backup";
+import { HealthAutoExport } from "@/components/health/health-auto-export";
 
 const rajdhani = Rajdhani({
   variable: "--font-rajdhani",
@@ -60,6 +62,8 @@ export default function RootLayout({
           {children}
         </main>
         <BottomNav />
+        <DriveAutoBackup />
+        <HealthAutoExport />
       </body>
     </html>
   );

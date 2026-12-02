@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { Header } from "@/components/layout/header";
+import { DriveBackupSection } from "@/components/drive/drive-backup-section";
+import { HealthExportSection } from "@/components/health/health-export-section";
+import { GoogleDisconnect } from "@/components/google/google-disconnect";
 // settings hooks available if needed in future
 import {
   exportAllData,
@@ -50,7 +53,7 @@ export default function SettingsPage() {
   const handleClear = async () => {
     if (
       confirm(
-        "This will delete ALL your data (workouts, PRs, templates). This cannot be undone. Continue?"
+        "This will delete ALL your data on this device (workouts, PRs, templates, favorites). This cannot be undone. Continue?"
       )
     ) {
       await clearAllData();
@@ -89,6 +92,14 @@ export default function SettingsPage() {
         </section>
 
         <div className="cyber-divider" />
+
+        <DriveBackupSection />
+
+        <div className="cyber-divider" />
+
+        {/* Each of these renders its own divider, or nothing at all */}
+        <HealthExportSection />
+        <GoogleDisconnect />
 
         {/* About */}
         <section>

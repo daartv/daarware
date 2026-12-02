@@ -22,6 +22,11 @@ export interface WorkoutLog {
   notes?: string;
   startedAt?: string; // ISO timestamp when the user entered the logging step
   createdAt: string;  // ISO timestamp when the workout was saved (workout end)
+  /** Set once the workout has been added to Google Health. Travels with backups, so a restored device does not export it twice. */
+  googleHealth?: {
+    name: string; // the data point's resource name in Google Health
+    exportedAt: string;
+  };
 }
 
 export interface WorkoutTemplate {

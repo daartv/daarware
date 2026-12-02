@@ -3,6 +3,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type WorkoutLog, type WorkoutExercise } from "@/lib/db";
 import { calculate1RM, todayISO } from "@/lib/utils";
+import { removeFromGoogleHealth } from "@/lib/health-export";
 
 export function useWorkoutLogs() {
   const logs = useLiveQuery(() =>
@@ -44,7 +45,10 @@ export async function updateWorkoutLog(
 }
 
 export async function deleteWorkoutLog(id: number): Promise<void> {
+  const log = await db.workoutLogs.get(id);
   await db.workoutLogs.delete(id);
+  // If it was exported, take it out of Google Health as well.
+  removeFromGoogleHealth(log);
 }
 
 async function checkAndUpdatePRs(
